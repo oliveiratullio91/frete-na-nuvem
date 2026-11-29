@@ -1,0 +1,47 @@
+{
+  "ambiente": "Cloudflare Workers Playground; consultas reais ao ViaCEP",
+  "verificadoEmUTC": "2026-10-22T01:45:07.700Z",
+  "mascara": {
+    "digitacao": "20040002 → 20040-002",
+    "colagem": "01.001-000 → 01001-000",
+    "backspace": "20040-002 → 20040-00; completado novamente com 2",
+    "resultadoAnterior": "Retirado ao editar o formulário"
+  },
+  "cenarios": [
+    {
+      "cep": "20040-002",
+      "cidade": "Rio de Janeiro",
+      "uf": "RJ",
+      "logradouro": "Avenida Rio Branco",
+      "bairro": "Centro",
+      "status": 200,
+      "frete": 24,
+      "execucao": "850574c5-dc3f-422b-b813-028a976b0de3"
+    },
+    {
+      "cep": "01001-000",
+      "pedido": 250,
+      "status": 200,
+      "frete": 0,
+      "logradouro": "Praça da Sé",
+      "bairro": "Sé",
+      "execucao": "ace31783-8a40-4289-ba91-d3aa81f719fc"
+    },
+    {
+      "cep": "99999-999",
+      "status": 404,
+      "enderecoAnteriorOculto": true,
+      "execucao": "62248596-12a3-4540-b443-a5e395e5959f"
+    }
+  ],
+  "reabertura": {
+    "cep": "01001-000",
+    "pedido": 120,
+    "pesoKg": 2,
+    "status": 200,
+    "frete": 24,
+    "logradouro": "Praça da Sé",
+    "bairro": "Sé",
+    "execucao": "ef071f8d-dcff-40e2-8258-fc6ea85ca37a"
+  }
+}

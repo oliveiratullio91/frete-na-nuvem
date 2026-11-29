@@ -1,0 +1,73 @@
+{
+  "projeto": "Frete na Nuvem + ViaCEP",
+  "integrantes": [
+    "Tassiana Oliveira",
+    "Tullio Oliveira"
+  ],
+  "ambiente": "Cloudflare Workers Playground",
+  "tipo": "Execução remota na prévia, sem endpoint permanente",
+  "consulta": "ViaCEP real; frete com regras fictícias",
+  "testes": [
+    {
+      "entrada": {
+        "cep": "01001000",
+        "pesoKg": 2,
+        "valorPedido": 120
+      },
+      "http": 200,
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "freteFinal": 24,
+      "id": "ec0900ce-b109-4070-bbce-c77e62e05b0d",
+      "horarioUTC": "2026-10-22T01:16:51.805Z",
+      "captura": "capturas/frete-02-pedido-comum.png"
+    },
+    {
+      "entrada": {
+        "cep": "01001000",
+        "pesoKg": 2,
+        "valorPedido": 250
+      },
+      "http": 200,
+      "freteFinal": 0,
+      "id": "ba1ba390-b9f0-4432-8536-7fa19483e088",
+      "horarioUTC": "2026-10-22T01:17:08.124Z",
+      "captura": "capturas/frete-03-gratis.png"
+    },
+    {
+      "entrada": {
+        "cep": "99999999",
+        "pesoKg": 2,
+        "valorPedido": 120
+      },
+      "http": 404,
+      "erro": "CEP não encontrado no ViaCEP",
+      "id": "99874b0b-9e21-4af8-90f8-ae99c971ce24",
+      "horarioUTC": "2026-10-22T01:18:09.569Z",
+      "captura": "capturas/frete-04-inexistente.png"
+    }
+  ],
+  "repeticao": {
+    "http": 200,
+    "id": "679bfdda-82d8-457c-b9d4-98714dad22cc",
+    "horarioUTC": "2026-10-22T01:19:44.351Z",
+    "resposta": "RESPOSTA_REAL_CEP.json"
+  },
+  "video": {
+    "arquivo": "video/DEMONSTRACAO_SERVERLESS_SEM_AUDIO.mp4",
+    "duracao_segundos": 180,
+    "audio": false,
+    "metodo": "Montagem de capturas reais e telas explicativas"
+  },
+  "testes_locais": "testar-worker.mjs substitui ViaCEP; as capturas documentam execução real.",
+  "link_compartilhavel": {
+    "reabertura_verificada": true,
+    "http": 200,
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "freteFinal": 24,
+    "id": "1d154a13-e7fe-4869-81d7-cf8d0f2d7b84",
+    "horarioUTC": "2026-10-22T01:30:04.706Z",
+    "captura": "capturas/frete-06-link-reaberto.png"
+  }
+}

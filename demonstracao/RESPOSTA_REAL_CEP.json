@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "entrada": {
+    "cep": "01001000",
+    "pesoKg": 2,
+    "valorPedido": 120
+  },
+  "endereco": {
+    "cep": "01001-000",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "regiao": "Sudeste",
+    "logradouro": "Praça da Sé",
+    "bairro": "Sé"
+  },
+  "resultado": {
+    "destino": "Sudeste",
+    "pesoCobradoKg": 2,
+    "freteBase": 18,
+    "adicionalPeso": 6,
+    "freteSemDesconto": 24,
+    "desconto": 0,
+    "freteFinal": 24,
+    "totalComFrete": 144,
+    "prazoDiasUteis": 6,
+    "regra": "Base da região + R$ 3,00 por kg iniciado.",
+    "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+  },
+  "consultaCEP": {
+    "servico": "ViaCEP",
+    "realizada": true
+  },
+  "execucao": {
+    "id": "679bfdda-82d8-457c-b9d4-98714dad22cc",
+    "horarioUTC": "2026-10-22T01:19:44.351Z",
+    "plataforma": "Cloudflare Workers",
+    "metodo": "POST"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "s1": {
+    "segundos": 12,
+    "acao": "Mostre a capa e apresente a dupla.",
+    "fala": "Oi, somos Tassiana e Tullio. Vamos explicar a computação serverless e mostrar como usamos esse modelo no nosso site de frete."
+  },
+  "s2": {
+    "segundos": 22,
+    "acao": "Aponte quem cuida dos servidores e quem cuida do código.",
+    "fala": "Em serverless, o provedor cuida dos servidores. A equipe desenvolve a aplicação e cuida do código, dos dados e da segurança. Uma das formas de usar esse modelo é FaaS, função como serviço, em que o código roda ao receber um evento."
+  },
+  "s3": {
+    "segundos": 16,
+    "acao": "Aponte o pico do gráfico.",
+    "fala": "Uma aplicação pode ter poucos acessos ou um pico de uso. A plataforma ajusta os recursos a essa demanda, dentro dos limites do serviço. A cobrança costuma acompanhar o uso, então precisamos controlar os gastos."
+  },
+  "s4": {
+    "segundos": 24,
+    "acao": "Mostre o caminho no diagrama e passe a fala ao Tullio.",
+    "fala": "O navegador envia os dados ao Worker, nosso código na Cloudflare. Ele consulta o CEP, calcula o frete e responde em JSON, um formato de dados. Uploads, filas e agendamentos também podem acionar funções. Dados permanentes precisam de um banco ou outro armazenamento."
+  },
+  "s5": {
+    "segundos": 17,
+    "acao": "Mostre as duas ferramentas no slide.",
+    "fala": "O AWS Lambda executa funções por eventos e se integra aos serviços da AWS. O Workers executa código na rede da Cloudflare. Escolhemos o Workers para receber as consultas do site e calcular o frete."
+  },
+  "s6": {
+    "segundos": 16,
+    "acao": "Aponte o exemplo do Coca-Cola Freestyle.",
+    "fala": "Podemos usar serverless em APIs, para processar arquivos enviados e automatizar tarefas. Um exemplo é o Coca-Cola Freestyle, que usou Lambda e API Gateway em recursos digitais das máquinas de bebidas."
+  },
+  "s7": {
+    "segundos": 22,
+    "acao": "Mostre vantagens e limites. Passe a fala à Tassiana.",
+    "fala": "As vantagens são menos trabalho com infraestrutura e ajuste dos recursos pela plataforma. Os cuidados incluem limites de uso, custo e dependência do provedor. Também pode haver cold start, um tempo de preparação para rodar o código, que varia conforme a plataforma."
+  },
+  "s8": {
+    "segundos": 18,
+    "acao": "Mostre os dados de entrada e avance para o slide 9.",
+    "fala": "O Frete na Nuvem recebe CEP, peso e valor do pedido. O endereço vem de uma consulta real ao ViaCEP. Os preços e prazos são fictícios para a atividade. O site está publicado na Cloudflare."
+  },
+  "s9b": {
+    "segundos": 25,
+    "acao": "Abra Veja a execução serverless e clique em Pedido comum. Após a resposta, feche o painel e mostre o frete. Passe a fala ao Tullio.",
+    "fala": "O pedido é de cento e vinte reais e pesa dois quilos. Para São Paulo, somamos dezoito reais de base e seis pelo peso. O frete fica em vinte e quatro reais, e o total, cento e quarenta e quatro."
+  },
+  "s9c": {
+    "segundos": 20,
+    "acao": "Reabra o painel e clique em Frete grátis. Feche o painel após a resposta e mostre o resultado.",
+    "fala": "Mantendo CEP e peso, mudamos o pedido para duzentos e cinquenta reais. Como a regra dá frete grátis a partir de duzentos reais, o frete zera e o total continua em duzentos e cinquenta."
+  },
+  "s9d": {
+    "segundos": 18,
+    "acao": "Reabra o painel e clique em CEP inexistente. Aponte o status HTTP 404 após a resposta.",
+    "fala": "Agora testamos um CEP que não existe. O site informa que ele não foi encontrado e a função retorna o código de erro quatrocentos e quatro."
+  },
+  "s9e": {
+    "segundos": 17,
+    "acao": "Abra Ver os dados enviados e recebidos. Depois, volte aos slides e passe a fala à Tassiana no slide 10.",
+    "fala": "O JSON mostra os dados enviados e a resposta da função. Neste teste, a resposta informa o erro do CEP. Esse registro ajuda a conferir o que aconteceu na consulta."
+  },
+  "s10": {
+    "segundos": 20,
+    "acao": "Aponte a consulta ao ViaCEP e a resposta. Passe a fala ao Tullio.",
+    "fala": "Neste trecho, request.json lê os dados do pedido e fetch consulta o ViaCEP. Depois, a função devolve cidade e estado em JSON. O código completo também valida os dados, trata erros e calcula o frete."
+  },
+  "s11": {
+    "segundos": 18,
+    "acao": "Aponte na tabela os três resultados registrados.",
+    "fala": "A tabela reúne os três testes feitos na nuvem. Confirmamos o frete de vinte e quatro reais, a gratuidade e o erro para CEP inexistente. O código, o vídeo e as capturas ficaram salvos como evidências."
+  },
+  "s12": {
+    "segundos": 20,
+    "acao": "Mostre as referências e encerre.",
+    "fala": "Serverless é útil para APIs e tarefas por eventos, quando o custo e os limites atendem ao projeto. A equipe continua responsável pela aplicação e pela segurança. Nosso exemplo mostrou uma consulta real e o cálculo na Cloudflare. Obrigado!"
+  }
+}

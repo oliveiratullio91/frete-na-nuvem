@@ -1,0 +1,324 @@
+{
+  "titulo": "Computação Serverless",
+  "versao_slides": "Versão final dos 12 slides",
+  "apresentacao_pdf": "output/pdf/Computacao_Serverless_Atualizada.pdf",
+  "versao_canva": 22,
+  "duracao_segundos": 420,
+  "url_demo": "https://frete-na-nuvem.cloudflare-purchases.workers.dev/",
+  "url_canva": "https://www.canva.com/design/DAHYrnaEdnM/edit",
+  "operacao_demo": {
+    "Tassiana Oliveira": [
+      "s9a",
+      "s9b"
+    ],
+    "Tullio Oliveira": [
+      "s9c",
+      "s9d",
+      "s9e",
+      "s9f"
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Conceito de arquitetura serverless",
+      "url": "https://cloud.google.com/discover/what-is-serverless-architecture"
+    },
+    {
+      "titulo": "Serviços serverless na AWS",
+      "url": "https://aws.amazon.com/serverless/"
+    },
+    {
+      "titulo": "Funcionamento do Cloudflare Workers",
+      "url": "https://developers.cloudflare.com/workers/reference/how-workers-works/"
+    },
+    {
+      "titulo": "Caso Coca-Cola Freestyle",
+      "url": "https://aws.amazon.com/blogs/industries/see-how-coca-cola-uses-the-compute-power-of-aws-to-innovate-consumer-beverage-experiences-at-scale/"
+    }
+  ],
+  "blocos": [
+    {
+      "id": "s1",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 1,
+      "inicio": 0,
+      "fim": 15,
+      "titulo": "Computação Serverless",
+      "acao": "No slide 1, apresente os dois nomes. Avance ao terminar.",
+      "fala": [
+        "Olá! Somos Tassiana Oliveira e Tullio Oliveira. Vamos explicar a computação serverless e demonstrar uma aplicação de consulta de CEP e cálculo de frete."
+      ],
+      "depois": "Continue no slide 2.",
+      "fala_unificada": [
+        "Olá! Eu sou a Tassiana e este é o Tullio. Vamos falar sobre computação serverless e mostrar nosso site de consulta de CEP e cálculo de frete."
+      ]
+    },
+    {
+      "id": "s2",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 2,
+      "inicio": 15,
+      "fim": 45,
+      "titulo": "O que é serverless?",
+      "acao": "Aponte no diagrama o lado do provedor e o lado da equipe.",
+      "fala": [
+        "No modelo serverless, o provedor administra os servidores, e a equipe cuida do código, dos dados e da segurança. Em FaaS, ou função como serviço, o código é executado quando ocorre um evento, como uma requisição."
+      ],
+      "depois": "Avance para o slide 3.",
+      "fala_unificada": [
+        "Com serverless, quem cuida dos servidores é o provedor. A equipe cuida do código, dos dados e da segurança. Em FaaS, que significa função como serviço, uma função roda quando acontece um evento, como um pedido pelo site."
+      ]
+    },
+    {
+      "id": "s3",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 3,
+      "inicio": 45,
+      "fim": 65,
+      "titulo": "Demanda variável",
+      "acao": "Aponte o pico no gráfico. A figura é apenas ilustrativa.",
+      "fala": [
+        "A plataforma ajusta a capacidade à demanda, dentro dos limites do serviço. A cobrança costuma acompanhar o uso, então o custo precisa ser monitorado. O gráfico é ilustrativo."
+      ],
+      "depois": "Avance para o slide 4.",
+      "fala_unificada": [
+        "Quando os acessos aumentam ou diminuem, a plataforma ajusta os recursos, dentro dos limites do serviço. A cobrança costuma depender do uso, então precisamos acompanhar os gastos. O gráfico só ilustra essa mudança."
+      ]
+    },
+    {
+      "id": "s4",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 4,
+      "inicio": 65,
+      "fim": 95,
+      "titulo": "Da requisição à resposta",
+      "acao": "Siga o fluxo: navegador, Worker e JSON. Aponte uploads, filas, agendamentos e o aviso sobre armazenamento.",
+      "fala": [
+        "O navegador envia uma requisição, o Worker processa os dados e devolve uma resposta em JSON. Aqui, ele consulta o CEP e calcula o frete. Uploads, filas e agendamentos também podem acionar funções. Dados permanentes precisam de armazenamento adequado. Agora o Tullio continua."
+      ],
+      "depois": "Avance para o slide 5 e passe a fala ao Tullio.",
+      "fala_unificada": [
+        "O navegador faz um pedido, e o Worker, nosso código na Cloudflare, consulta o CEP, calcula o frete e devolve a resposta em JSON, um formato de dados. Arquivos enviados, mensagens em filas e horários programados também podem acionar funções. Para manter os dados salvos, é preciso usar um banco de dados ou outro serviço de armazenamento. Agora o Tullio continua."
+      ]
+    },
+    {
+      "id": "s5",
+      "pessoa": "Tullio Oliveira",
+      "slide": 5,
+      "inicio": 95,
+      "fim": 120,
+      "titulo": "Ferramentas do mercado",
+      "acao": "Compare AWS Lambda e Cloudflare Workers.",
+      "fala": [
+        "AWS Lambda executa funções por eventos e se integra aos serviços da AWS. Cloudflare Workers executa código em sua rede distribuída usando ambientes isolados do V8. Escolhemos o Workers para consultar o CEP e calcular o frete."
+      ],
+      "depois": "Avance para o slide 6.",
+      "fala_unificada": [
+        "O AWS Lambda executa funções quando recebe um evento. Já o Cloudflare Workers roda o código na rede da Cloudflare. Usamos o Workers no projeto para consultar o CEP e calcular o frete."
+      ]
+    },
+    {
+      "id": "s6",
+      "pessoa": "Tullio Oliveira",
+      "slide": 6,
+      "inicio": 120,
+      "fim": 145,
+      "titulo": "Aplicações no mundo real",
+      "acao": "Mostre APIs, processamento de arquivos, automações e o caso Coca-Cola Freestyle.",
+      "fala": [
+        "Serverless pode ser usado em APIs, processamento de arquivos e automações. Um exemplo citado pela AWS é o Coca-Cola Freestyle, que usou Lambda e API Gateway em experiências digitais ligadas às máquinas de bebidas."
+      ],
+      "depois": "Avance para o slide 7.",
+      "fala_unificada": [
+        "Podemos usar serverless em APIs, no processamento de arquivos e em tarefas automáticas. Um exemplo citado pela AWS é o Coca-Cola Freestyle, que usou Lambda e API Gateway em recursos digitais das máquinas de bebidas."
+      ]
+    },
+    {
+      "id": "s7",
+      "pessoa": "Tullio Oliveira",
+      "slide": 7,
+      "inicio": 145,
+      "fim": 175,
+      "titulo": "Vantagens e limitações",
+      "acao": "Compare vantagens e limites. Aponte cotas, dependência do provedor, custo e cold start.",
+      "fala": [
+        "As vantagens são menos administração de infraestrutura e escala gerenciada. Os limites incluem cotas, dependência do provedor e custos que variam com o uso. Também pode haver cold start, um tempo de preparação que depende da plataforma. Agora a Tassiana mostra nosso projeto."
+      ],
+      "depois": "Avance para o slide 8 e passe a fala à Tassiana.",
+      "fala_unificada": [
+        "Temos menos trabalho com os servidores, e a plataforma ajusta os recursos aos acessos. Mas há limites de uso, dependência do provedor e gastos que precisam ser acompanhados. Também pode haver cold start, uma demora para preparar a execução, que varia entre plataformas. Agora a Tassiana mostra nosso projeto."
+      ]
+    },
+    {
+      "id": "s8",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 8,
+      "inicio": 175,
+      "fim": 200,
+      "titulo": "Frete na Nuvem + CEP",
+      "acao": "Destaque consulta real, tarifas fictícias e página publicada. O link será aberto no slide 9.",
+      "fala": [
+        "O Frete na Nuvem recebe CEP, peso e valor do pedido. O ViaCEP fornece o endereço real; as tarifas e os prazos são fictícios. A página está publicada na Cloudflare. Vamos abrir o link do slide nove."
+      ],
+      "depois": "Avance para o slide 9.",
+      "fala_unificada": [
+        "No nosso site, informamos CEP, peso e valor do pedido. O endereço vem do ViaCEP e é real. Os valores e prazos do frete são exemplos para a atividade. O site está na Cloudflare. Vamos abrir o link do próximo slide."
+      ]
+    },
+    {
+      "id": "s9a",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 9,
+      "inicio": 200,
+      "fim": 210,
+      "titulo": "Abrir o link da demonstração",
+      "acao": "No slide 9, clique em 'Abrir Frete na Nuvem'. Aguarde o site e mantenha a apresentação aberta.",
+      "fala": [
+        "Vou mostrar um pedido comum. Depois, o Tullio assume os outros testes."
+      ],
+      "depois": "Deixe o formulário e o resultado visíveis.",
+      "fala_unificada": [
+        "Vou começar com um pedido comum. Depois, o Tullio mostra os outros testes."
+      ]
+    },
+    {
+      "id": "s9b",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 9,
+      "inicio": 210,
+      "fim": 245,
+      "titulo": "Pedido comum",
+      "acao": "Preencha CEP 01001000, peso 2 e pedido 120,00. Clique em 'Consultar CEP e calcular'. Aguarde São Paulo/SP, frete R$ 24,00 e total R$ 144,00 antes de explicar.",
+      "fala": [
+        "Com este CEP de São Paulo, dois quilos e pedido de cento e vinte reais, o Worker calcula dezoito reais de base mais seis pelo peso. O frete fica em vinte e quatro reais, e o total, cento e quarenta e quatro. Agora o Tullio assume a demonstração."
+      ],
+      "depois": "Passe o mouse, o teclado e a fala ao Tullio.",
+      "fala_unificada": [
+        "Aqui usamos um CEP de São Paulo, dois quilos e um pedido de cento e vinte reais. O cálculo soma dezoito reais de base com seis reais pelo peso. O frete fica em vinte e quatro reais, e o total em cento e quarenta e quatro. Agora o Tullio continua."
+      ]
+    },
+    {
+      "id": "s9c",
+      "pessoa": "Tullio Oliveira",
+      "slide": 9,
+      "inicio": 245,
+      "fim": 275,
+      "titulo": "Frete grátis",
+      "acao": "Assuma o controle. Mantenha CEP 01001000 e peso 2; mude o pedido para 250,00 e consulte. Aguarde frete R$ 0,00 e total R$ 250,00.",
+      "acao_apoio": "Tullio assume mouse, teclado e fala, altera o pedido para 250,00 e mostra o frete grátis.",
+      "passagem_apoio": "Tullio continua com o CEP inexistente.",
+      "fala": [
+        "Vou manter o CEP e o peso e mudar o pedido para duzentos e cinquenta reais. A partir de duzentos reais, o Worker aplica frete grátis; por isso, o total permanece em duzentos e cinquenta."
+      ],
+      "depois": "Continue com o teste de CEP inexistente.",
+      "fala_unificada": [
+        "Agora vou mudar só o valor do pedido para duzentos e cinquenta reais. No nosso exemplo, pedidos a partir de duzentos reais têm frete grátis. Por isso, o total continua em duzentos e cinquenta reais."
+      ]
+    },
+    {
+      "id": "s9d",
+      "pessoa": "Tullio Oliveira",
+      "slide": 9,
+      "inicio": 275,
+      "fim": 300,
+      "titulo": "CEP inexistente",
+      "acao": "Use CEP 99999999, peso 2 e pedido 120,00. Consulte e aguarde 'CEP não encontrado' antes de explicar.",
+      "acao_apoio": "Tullio testa o CEP 99999999 e mostra o erro. Continue acompanhando.",
+      "passagem_apoio": "Tullio continua para o JSON de sucesso.",
+      "fala": [
+        "Agora enviamos um CEP inexistente. A aplicação informa que ele não foi encontrado e retorna HTTP quatrocentos e quatro, sem inventar endereço nem calcular frete."
+      ],
+      "depois": "Mostre uma resposta de sucesso no próximo bloco.",
+      "fala_unificada": [
+        "Agora vamos testar um CEP que não existe. O site avisa que ele não foi encontrado e retorna o código de erro quatrocentos e quatro. Nesse caso, ele não mostra endereço nem calcula o frete."
+      ]
+    },
+    {
+      "id": "s9e",
+      "pessoa": "Tullio Oliveira",
+      "slide": 9,
+      "inicio": 300,
+      "fim": 335,
+      "titulo": "Conferir a requisição e a resposta",
+      "acao": "Abra 'Veja a execução serverless', clique em 'Pedido comum' e aguarde HTTP 200. Abra 'Ver os dados enviados e recebidos'. Mostre o JSON e o HTTP 404 no histórico.",
+      "acao_apoio": "Tullio repete o pedido comum e mostra o JSON. Prepare-se para retomar no slide 10.",
+      "passagem_apoio": "Aguarde a volta à apresentação.",
+      "fala": [
+        "Nesta resposta de sucesso, o JSON mostra os dados enviados, o endereço, o frete e o total, além de um identificador e horário. O histórico registra também o erro anterior. O tempo exibido inclui rede e navegador; não comprova capacidade de escala."
+      ],
+      "depois": "Sinalize a volta à apresentação.",
+      "fala_unificada": [
+        "Este JSON mostra os dados enviados, o endereço, o frete, o total, um código de identificação e o horário. O histórico também mostra o erro anterior. O tempo inclui a internet e o navegador; ele não indica quantos acessos o sistema aguenta."
+      ]
+    },
+    {
+      "id": "s9f",
+      "pessoa": "Tullio Oliveira",
+      "slide": 9,
+      "inicio": 335,
+      "fim": 345,
+      "titulo": "Voltar à apresentação",
+      "acao": "Anuncie a volta, retorne à apresentação e avance do slide 9 para o 10. Passe a fala à Tassiana.",
+      "acao_apoio": "Aguarde Tullio voltar à apresentação e exibir o slide 10. Retome quando ele passar a fala.",
+      "passagem_apoio": "Retome no slide 10; Tullio conclui nos slides 11 e 12.",
+      "fala": [
+        "Vamos voltar aos slides. A Tassiana explica agora o trecho do código."
+      ],
+      "depois": "Tassiana retoma a fala no slide 10.",
+      "fala_unificada": [
+        "Vamos voltar à apresentação. Agora a Tassiana vai explicar essa parte do código."
+      ]
+    },
+    {
+      "id": "s10",
+      "pessoa": "Tassiana Oliveira",
+      "slide": 10,
+      "inicio": 345,
+      "fim": 370,
+      "titulo": "Trecho: consulta de CEP",
+      "acao": "Aponte request.json(), fetch(u) e Response.json(), sem ler cada símbolo.",
+      "fala": [
+        "Este trecho lê os dados, consulta o ViaCEP com fetch e devolve cidade e estado em JSON. O código completo também valida a entrada, trata erros e calcula o frete."
+      ],
+      "depois": "Avance para o slide 11 e passe a fala ao Tullio.",
+      "fala_unificada": [
+        "Este trecho recebe os dados, usa o fetch para consultar o ViaCEP e devolve cidade e estado em JSON. O código completo também confere os dados, lida com erros e calcula o frete."
+      ]
+    },
+    {
+      "id": "s11",
+      "pessoa": "Tullio Oliveira",
+      "slide": 11,
+      "inicio": 370,
+      "fim": 395,
+      "titulo": "Testes e comprovação",
+      "acao": "Mostre os três cenários e a confirmação dos testes. Se usaram a reserva, apresente os resultados como testes registrados.",
+      "fala": [
+        "Confirmamos o pedido comum, o frete grátis e o CEP inexistente. Os testes na nuvem foram concluídos, e temos código, vídeo e capturas salvos. São testes funcionais, não de carga."
+      ],
+      "depois": "Avance para o slide 12.",
+      "fala_unificada": [
+        "Testamos o pedido comum, o frete grátis e o CEP que não existe. Tudo foi testado na nuvem, e salvamos o código, o vídeo e as imagens. Verificamos o funcionamento, sem simular muitos acessos ao mesmo tempo."
+      ]
+    },
+    {
+      "id": "s12",
+      "pessoa": "Tullio Oliveira",
+      "slide": 12,
+      "inicio": 395,
+      "fim": 420,
+      "titulo": "Quando faz sentido usar serverless",
+      "acao": "Conclua, deixe as referências visíveis e abra espaço para perguntas.",
+      "fala": [
+        "Serverless pode atender APIs e tarefas por eventos, considerando limites, segurança e custo. Nosso exemplo reuniu consulta de CEP e cálculo na Cloudflare sem configurar uma máquina virtual. As fontes estão neste slide. Obrigado!"
+      ],
+      "depois": "Fim da apresentação.",
+      "fala_unificada": [
+        "Serverless pode ajudar em APIs e tarefas automáticas. Na escolha, precisamos considerar limites, segurança e custo. Nosso projeto consultou o CEP e calculou o frete na Cloudflare sem preparar um servidor. As fontes estão no slide. Obrigado pela atenção!"
+      ]
+    }
+  ],
+  "versao_roteiro": "Falas resumidas - 28/10/2026",
+  "tempo_estimado_observacao": "Estimativa com pausas e navegação; ajustar após ensaio.",
+  "versao_falas_unificadas": "Linguagem simples e natural - 28/10/2026"
+}

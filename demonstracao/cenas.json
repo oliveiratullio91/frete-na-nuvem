@@ -1,0 +1,78 @@
+[
+  {
+    "duration": 12,
+    "who": "Tassiana Oliveira",
+    "title": "Um exemplo de loja virtual",
+    "body": "Informamos CEP, peso e valor. A função busca o endereço e calcula o frete.",
+    "emphasis": "Frete na Nuvem",
+    "detail": "Cloudflare Workers + consulta real ao ViaCEP",
+    "image": "frete-01-inicio.png",
+    "speech": "Vamos demonstrar uma calculadora de frete com consulta de CEP. O navegador envia os dados e uma função serverless processa o pedido na Cloudflare."
+  },
+  {
+    "duration": 30,
+    "who": "Tullio Oliveira",
+    "title": "O trabalho da função",
+    "code": true,
+    "code_excerpt": "const resposta = await fetch(\n  'https://viacep.com.br/ws/' + cep + '/json/',\n  { headers: { accept: 'application/json' },\n    signal: AbortSignal.timeout(8000) }\n);\nlocal = await resposta.json();\n// Após validar a consulta e a entrada:\nconst tarifa = TARIFAS[regiao];\nconst pedidoCentavos = Math.round(dados.valorPedido * 100);\nconst pesoCobradoKg = Math.ceil(dados.pesoKg);\nconst freteCentavos = tarifa.base + pesoCobradoKg * 300;\nconst gratis = pedidoCentavos >= 20000;\nconst finalCentavos = gratis ? 0 : freteCentavos;",
+    "speech": "O navegador envia CEP, peso e valor para a rota de frete. O Worker valida os dados e consulta o ViaCEP para descobrir cidade e estado. Depois, identifica a região e aplica as regras de frete. A resposta inclui o resultado, um identificador e o horário da chamada. A Cloudflare administra a infraestrutura que executa essa função."
+  },
+  {
+    "duration": 25,
+    "who": "Tassiana Oliveira",
+    "title": "Pedido comum",
+    "request": "CEP 01001000 | 2 kg | R$ 120",
+    "body": "A consulta identifica São Paulo, no estado de São Paulo, região Sudeste.",
+    "emphasis": "Frete: R$ 24,00",
+    "detail": "R$ 18 de base + R$ 6 pelo peso. Tarifas e prazo são fictícios.",
+    "image": "frete-02-pedido-comum.png",
+    "speech": "No primeiro teste, usamos o CEP zero um zero zero um zero zero zero, dois quilos e um pedido de cento e vinte reais. A consulta retorna São Paulo. O Worker identifica o Sudeste e calcula dezoito reais de base mais seis pelo peso, totalizando vinte e quatro reais de frete."
+  },
+  {
+    "duration": 25,
+    "who": "Tullio Oliveira",
+    "title": "A regra de frete grátis",
+    "request": "Mesmo CEP | Pedido de R$ 250",
+    "body": "O endereço é consultado novamente. O valor do pedido altera a regra aplicada.",
+    "emphasis": "Frete: R$ 0,00",
+    "detail": "Pedidos a partir de R$ 200 recebem o desconto integral do frete neste exemplo.",
+    "image": "frete-03-gratis.png",
+    "speech": "Agora mantemos o CEP e o peso, mas usamos um pedido de duzentos e cinquenta reais. A função consulta o endereço e aplica a regra de frete grátis para pedidos a partir de duzentos reais. O resultado muda para zero. As tarifas e os prazos são fictícios para a atividade."
+  },
+  {
+    "duration": 25,
+    "who": "Tassiana Oliveira",
+    "title": "CEP inexistente",
+    "request": "CEP 99999999",
+    "body": "Um CEP com oito dígitos pode ter formato válido e mesmo assim não existir.",
+    "emphasis": "HTTP 404",
+    "detail": "A função informa o problema e não inventa endereço nem calcula um frete para ele.",
+    "image": "frete-04-inexistente.png",
+    "speech": "No terceiro teste, enviamos um CEP inexistente. O ViaCEP informa que não encontrou esse código, e o Worker devolve uma mensagem clara com status quatrocentos e quatro. Esse resultado é o tratamento esperado para a entrada, e não uma falha da demonstração. A função não inventa um endereço."
+  },
+  {
+    "duration": 23,
+    "who": "Tullio Oliveira",
+    "title": "Comprovação da execução",
+    "request": "POST /api/frete",
+    "body": "A tela permite conferir os dados enviados e o JSON real recebido da função.",
+    "emphasis": "Status, identificador e horário",
+    "detail": "Repetir uma cotação gera outra resposta. O tempo mostrado inclui rede e navegador.",
+    "image": "frete-05-json.png",
+    "speech": "Podemos abrir os dados enviados e recebidos para conferir a requisição e o JSON da resposta. Cada chamada recebe um identificador e um horário gerados no Worker. O console da Cloudflare registra o evento. O tempo mostrado inclui rede e navegador; ele não mede apenas o processamento nem comprova a capacidade de escala."
+  },
+  {
+    "duration": 20,
+    "who": "Tassiana Oliveira",
+    "title": "Por que é serverless?",
+    "architecture": true,
+    "speech": "O navegador envia o pedido, o Worker consulta um serviço externo, calcula o frete e devolve JSON. Nós escrevemos a lógica e tratamos os erros. A Cloudflare administra os servidores que executam a função. Não precisamos configurar uma máquina virtual para realizar esse teste."
+  },
+  {
+    "duration": 20,
+    "who": "Tullio Oliveira",
+    "title": "O que conseguimos demonstrar",
+    "summary": true,
+    "speech": "Demonstramos consulta real de CEP, cálculo de frete e tratamento de erro. O projeto também está publicado na Cloudflare. No slide nove, o link Abrir Frete na Nuvem abre a página. Este vídeo e as capturas ficam como reserva."
+  }
+]
