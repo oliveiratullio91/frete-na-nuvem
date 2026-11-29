@@ -1,0 +1,436 @@
+{
+  "url": "https://frete-na-nuvem.cloudflare-purchases.workers.dev",
+  "versao": "e2099169",
+  "acessoAnonimo": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "credenciaisEnviadas": false
+  },
+  "validacao": [
+    {
+      "cep": "60165081",
+      "aprovado": true,
+      "id": "c943ded9-4bf9-4b91-8ea0-771156aa5264"
+    },
+    {
+      "cep": "30130-010",
+      "aprovado": true,
+      "id": "5c520ac1-0dc4-4868-afda-6fd391f466fa"
+    },
+    {
+      "cep": "69005070",
+      "aprovado": true,
+      "id": "b3c1559b-5772-49f4-a8ab-0d9951a8d45a"
+    },
+    {
+      "cep": "30130010",
+      "aprovado": true,
+      "id": "3db934b5-4069-4e2c-89f2-4cae6ce0472e"
+    },
+    {
+      "cep": "99999999",
+      "aprovado": true,
+      "id": "401015ef-1bba-4154-b5db-c3ba61a2cbe7"
+    },
+    {
+      "cep": "80020310",
+      "aprovado": true,
+      "id": "16351a41-e3f3-4841-8494-8c70925ff165"
+    },
+    {
+      "cep": "70040010",
+      "aprovado": true,
+      "id": "64deffd3-c2cc-441a-9c2a-2a8011be488a"
+    }
+  ],
+  "casos": [
+    {
+      "caso": {
+        "cep": "60165081",
+        "pesoKg": 2,
+        "valorTexto": "120,00",
+        "cidade": "Fortaleza",
+        "uf": "CE",
+        "freteEsperado": 18,
+        "totalEsperado": 138
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "60165-081",
+          "pesoKg": 2,
+          "valorPedido": 120
+        },
+        "endereco": {
+          "cep": "60165-081",
+          "cidade": "Fortaleza",
+          "uf": "CE",
+          "regiao": "Nordeste",
+          "logradouro": "Avenida da Abolição",
+          "bairro": "Meireles"
+        },
+        "resultado": {
+          "destino": "Nordeste",
+          "pesoCobradoKg": 2,
+          "freteBase": 12,
+          "adicionalPeso": 6,
+          "freteSemDesconto": 18,
+          "desconto": 0,
+          "freteFinal": 18,
+          "totalComFrete": 138,
+          "prazoDiasUteis": 4,
+          "regra": "Base da região + R$ 3,00 por kg iniciado.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "c943ded9-4bf9-4b91-8ea0-771156aa5264",
+          "horarioUTC": "2026-10-22T02:32:24.821Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Avenida da Abolição",
+        "cidadeUF": "Fortaleza / CE",
+        "frete": "R$ 18,00",
+        "total": "R$ 138,00"
+      }
+    },
+    {
+      "caso": {
+        "cep": "30130-010",
+        "pesoKg": 1.5,
+        "valorTexto": "199,99",
+        "cidade": "Belo Horizonte",
+        "uf": "MG",
+        "freteEsperado": 24,
+        "totalEsperado": 223.99
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "30130-010",
+          "pesoKg": 1.5,
+          "valorPedido": 199.99
+        },
+        "endereco": {
+          "cep": "30130-010",
+          "cidade": "Belo Horizonte",
+          "uf": "MG",
+          "regiao": "Sudeste",
+          "logradouro": "Praça Sete de Setembro",
+          "bairro": "Centro"
+        },
+        "resultado": {
+          "destino": "Sudeste",
+          "pesoCobradoKg": 2,
+          "freteBase": 18,
+          "adicionalPeso": 6,
+          "freteSemDesconto": 24,
+          "desconto": 0,
+          "freteFinal": 24,
+          "totalComFrete": 223.99,
+          "prazoDiasUteis": 6,
+          "regra": "Base da região + R$ 3,00 por kg iniciado.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "5c520ac1-0dc4-4868-afda-6fd391f466fa",
+          "horarioUTC": "2026-10-22T02:32:29.293Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Praça Sete de Setembro",
+        "cidadeUF": "Belo Horizonte / MG",
+        "frete": "R$ 24,00",
+        "total": "R$ 223,99"
+      }
+    },
+    {
+      "caso": {
+        "cep": "69005070",
+        "pesoKg": 0.5,
+        "valorTexto": "120,50",
+        "cidade": "Manaus",
+        "uf": "AM",
+        "freteEsperado": 31,
+        "totalEsperado": 151.5
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "69005-070",
+          "pesoKg": 0.5,
+          "valorPedido": 120.5
+        },
+        "endereco": {
+          "cep": "69005-070",
+          "cidade": "Manaus",
+          "uf": "AM",
+          "regiao": "Norte",
+          "logradouro": "Avenida Floriano Peixoto",
+          "bairro": "Centro"
+        },
+        "resultado": {
+          "destino": "Norte",
+          "pesoCobradoKg": 1,
+          "freteBase": 28,
+          "adicionalPeso": 3,
+          "freteSemDesconto": 31,
+          "desconto": 0,
+          "freteFinal": 31,
+          "totalComFrete": 151.5,
+          "prazoDiasUteis": 9,
+          "regra": "Base da região + R$ 3,00 por kg iniciado.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "b3c1559b-5772-49f4-a8ab-0d9951a8d45a",
+          "horarioUTC": "2026-10-22T02:32:29.843Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Avenida Floriano Peixoto",
+        "cidadeUF": "Manaus / AM",
+        "frete": "R$ 31,00",
+        "total": "R$ 151,50"
+      }
+    },
+    {
+      "caso": {
+        "cep": "30130010",
+        "pesoKg": 2,
+        "valorTexto": "200,00",
+        "cidade": "Belo Horizonte",
+        "uf": "MG",
+        "freteEsperado": 0,
+        "totalEsperado": 200
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "30130-010",
+          "pesoKg": 2,
+          "valorPedido": 200
+        },
+        "endereco": {
+          "cep": "30130-010",
+          "cidade": "Belo Horizonte",
+          "uf": "MG",
+          "regiao": "Sudeste",
+          "logradouro": "Praça Sete de Setembro",
+          "bairro": "Centro"
+        },
+        "resultado": {
+          "destino": "Sudeste",
+          "pesoCobradoKg": 2,
+          "freteBase": 18,
+          "adicionalPeso": 6,
+          "freteSemDesconto": 24,
+          "desconto": 24,
+          "freteFinal": 0,
+          "totalComFrete": 200,
+          "prazoDiasUteis": 6,
+          "regra": "Frete grátis: pedido de pelo menos R$ 200,00.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "3db934b5-4069-4e2c-89f2-4cae6ce0472e",
+          "horarioUTC": "2026-10-22T02:32:34.197Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Praça Sete de Setembro",
+        "cidadeUF": "Belo Horizonte / MG",
+        "frete": "R$ 0,00",
+        "total": "R$ 200,00"
+      }
+    },
+    {
+      "caso": {
+        "cep": "99999999",
+        "pesoKg": 2,
+        "valorTexto": "120,00",
+        "statusEsperado": 404
+      },
+      "resposta": {
+        "ok": false,
+        "erros": [
+          "CEP não encontrado no ViaCEP. Confira os 8 dígitos."
+        ],
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "401015ef-1bba-4154-b5db-c3ba61a2cbe7",
+          "horarioUTC": "2026-10-22T02:32:34.764Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 404 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 404",
+      "sucessoVisivel": false,
+      "erroVisivel": true
+    },
+    {
+      "caso": {
+        "cep": "80020310",
+        "pesoKg": 2.1,
+        "valorTexto": "120,00",
+        "cidade": "Curitiba",
+        "uf": "PR",
+        "freteEsperado": 33,
+        "totalEsperado": 153
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "80020-310",
+          "pesoKg": 2.1,
+          "valorPedido": 120
+        },
+        "endereco": {
+          "cep": "80020-310",
+          "cidade": "Curitiba",
+          "uf": "PR",
+          "regiao": "Sul",
+          "logradouro": "Rua XV de Novembro",
+          "bairro": "Centro"
+        },
+        "resultado": {
+          "destino": "Sul",
+          "pesoCobradoKg": 3,
+          "freteBase": 24,
+          "adicionalPeso": 9,
+          "freteSemDesconto": 33,
+          "desconto": 0,
+          "freteFinal": 33,
+          "totalComFrete": 153,
+          "prazoDiasUteis": 8,
+          "regra": "Base da região + R$ 3,00 por kg iniciado.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "16351a41-e3f3-4841-8494-8c70925ff165",
+          "horarioUTC": "2026-10-22T02:32:59.555Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Rua XV de Novembro",
+        "cidadeUF": "Curitiba / PR",
+        "frete": "R$ 33,00",
+        "total": "R$ 153,00"
+      }
+    },
+    {
+      "caso": {
+        "cep": "70040010",
+        "pesoKg": 3,
+        "valorTexto": "120,00",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "freteEsperado": 31,
+        "totalEsperado": 151
+      },
+      "resposta": {
+        "ok": true,
+        "entrada": {
+          "cep": "70040-010",
+          "pesoKg": 3,
+          "valorPedido": 120
+        },
+        "endereco": {
+          "cep": "70040-010",
+          "cidade": "Brasília",
+          "uf": "DF",
+          "regiao": "Centro-Oeste",
+          "logradouro": "Quadra SBN Quadra 1",
+          "bairro": "Asa Norte"
+        },
+        "resultado": {
+          "destino": "Centro-Oeste",
+          "pesoCobradoKg": 3,
+          "freteBase": 22,
+          "adicionalPeso": 9,
+          "freteSemDesconto": 31,
+          "desconto": 0,
+          "freteFinal": 31,
+          "totalComFrete": 151,
+          "prazoDiasUteis": 7,
+          "regra": "Base da região + R$ 3,00 por kg iniciado.",
+          "aviso": "Tarifas e prazos fictícios para demonstração acadêmica."
+        },
+        "consultaCEP": {
+          "servico": "ViaCEP",
+          "realizada": true
+        },
+        "execucao": {
+          "id": "64deffd3-c2cc-441a-9c2a-2a8011be488a",
+          "horarioUTC": "2026-10-22T02:33:00.109Z",
+          "plataforma": "Cloudflare Workers",
+          "metodo": "POST"
+        }
+      },
+      "http": "HTTP 200 · application/json",
+      "estado": "Resposta recebida da Cloudflare · HTTP 200",
+      "sucessoVisivel": true,
+      "erroVisivel": false,
+      "tela": {
+        "logradouro": "Quadra SBN Quadra 1",
+        "cidadeUF": "Brasília / DF",
+        "frete": "R$ 31,00",
+        "total": "R$ 151,00"
+      }
+    }
+  ]
+}
