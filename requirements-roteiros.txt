@@ -1,0 +1,3 @@
+# Apenas para gerar novamente os PDFs; não é necessário para abrir o site.
+reportlab>=4,<5
+pypdf>=5,<7

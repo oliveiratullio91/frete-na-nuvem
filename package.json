@@ -1,0 +1,16 @@
+{
+  "name": "frete-na-nuvem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Projeto acadêmico de computação serverless, com cópia portátil local.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/iniciar-portatil.mjs",
+    "build": "node scripts/montar-worker.mjs",
+    "test": "node testar-worker.mjs",
+    "animation:build": "node scripts/montar-animacao.mjs",
+    "animation:test": "node scripts/verificar-animacao.mjs"
+  },
+  "optionalDependencies": { "sharp": "0.35.5" }
+}

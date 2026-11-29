@@ -1,0 +1,77 @@
+FRETE NA NUVEM — PROJETO COMPLETO E PORTÁTIL
+Tassiana Oliveira e Tullio Oliveira
+
+PARA ABRIR EM OUTRO COMPUTADOR WINDOWS
+1. Mantenha todos os arquivos e pastas juntos. Pode copiar a pasta inteira
+   para o outro computador ou executar diretamente pelo pendrive.
+2. Dê dois cliques em INICIAR_PROJETO.cmd.
+3. O site será aberto no navegador padrão. Mantenha a janela do servidor aberta.
+   Se o navegador não abrir, copie o endereço mostrado nessa janela.
+4. Para encerrar, pressione Ctrl+C na janela do servidor antes de remover o pendrive.
+
+Não é necessário instalar Node.js nem ter acesso à conta da Cloudflare.
+O executável portátil incluído é para Windows 10/11 de 64 bits (x64).
+A letra do pendrive pode mudar; os caminhos usados pelo inicializador são relativos.
+
+INTERNET
+A tela, a fonte, os ícones e a animação funcionam localmente sem internet.
+A busca real do endereço no ViaCEP precisa de internet. Os cálculos de frete usam
+o endereço retornado por esse serviço; não são inventados endereços offline.
+Para acessar a versão em nuvem, abra ABRIR_SITE_PUBLICADO.url.
+
+APRESENTAÇÃO E ROTEIROS
+Os PDFs atuais estão em Apresentacao_e_roteiros/ e também em output/pdf/.
+A apresentação mantém o link da demonstração, que exige internet para a versão online.
+O arquivo ABRIR_CANVA.url abre o design original editável na sua conta do Canva.
+O projeto guarda os PDFs e as falas em JSON/Markdown; a edição nativa dos slides
+continua no Canva e depende do acesso ao design.
+
+CÓDIGO-FONTE
+src/pagina.html          Estrutura da página
+src/estilo.css           Layout responsivo e aparência
+src/app.js               Interação no navegador e controle da animação
+src/worker-api.mjs       API, consulta ao ViaCEP e cálculo do frete
+worker.mjs               Worker pronto, com página, fonte, ícones e imagens integrados
+assets/                  Imagens, GIFs, fonte, ícones e licenças
+scripts/                 Montagem, execução, testes e geração de materiais
+demonstracao/            Falas, roteiros, capturas e evidências
+output/                  PDFs, relatórios, prévias e cópias anteriores
+tmp/                     Materiais intermediários preservados do projeto
+versao_anterior_saudacao/ Versão anterior preservada
+ferramentas/             Node.js e bibliotecas portáteis para Windows x64
+
+COMO EDITAR
+Edite os arquivos de src/ com um editor de texto ou de código.
+INICIAR_PROJETO.cmd reconstrói worker.mjs antes de iniciar, incorporando as alterações.
+RECONSTRUIR_SITE.cmd somente reconstrói o Worker.
+TESTAR_PROJETO.cmd verifica o cálculo, os erros da API e os quadros da animação.
+As dependências de imagem necessárias para esses scripts já acompanham a cópia Windows.
+
+Para gerar novamente a animação, em um terminal na pasta do projeto:
+  ferramentas\node.exe scripts\montar-animacao.mjs
+  ferramentas\node.exe scripts\montar-worker.mjs
+
+Para gerar novamente os roteiros em PDF, use Python 3 com ReportLab:
+  python -m pip install -r requirements-roteiros.txt
+  python scripts/atualizar-roteiros.py
+  python scripts/unificar-roteiros.py
+Os PDFs atuais já estão prontos e não dependem de Python para abrir.
+
+OUTROS SISTEMAS
+Em macOS/Linux ou Windows com arquitetura diferente, instale Node.js 22 ou superior
+para o sistema correspondente. Execute "npm install" e "npm start" nesta pasta.
+O runtime que acompanha esta cópia é exclusivo de Windows x64.
+
+CLOUDFLARE E MODO LOCAL
+A versão publicada usa Cloudflare Workers. O inicializador portátil executa a mesma
+lógica neste computador com Node.js; esse modo local não é uma execução na nuvem.
+A interface e o JSON identificam o modo portátil. Nenhuma credencial da conta
+Cloudflare é necessária para abrir a cópia; para republicar, use sua própria conta
+e o arquivo worker.mjs após reconstruir.
+As tarifas e os prazos são fictícios, para demonstração acadêmica.
+
+VERIFICAÇÃO DA CÓPIA
+MANIFESTO_SHA256.json lista os arquivos copiados e seus hashes de integridade.
+VERIFICAR_COPIA.cmd compara os arquivos com esse manifesto. Alterações feitas
+depois da entrega serão indicadas como arquivos modificados.
+VERIFICACAO_PORTATIL.json registra os testes feitos diretamente na cópia do pendrive.

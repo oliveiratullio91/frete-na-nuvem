@@ -1,0 +1,28 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.pem
+*.key
+
+# Dependências portáteis e arquivos gerados durante a preparação.
+/ferramentas/
+/tmp/
+/versao_anterior_saudacao/
+/MANIFESTO_SHA256.json
+/VERIFICACAO_PORTATIL.json
+/output/**
+!/output/rota-solar/
+!/output/rota-solar/testes-publicacao-2026-10-21.json
+!/output/pdf/
+!/output/pdf/Roteiro_*.pdf
+
+# Capturas do painel administrativo e do login da conta.
+/demonstracao/capturas/cloudflare-deploy-publicado.png
+/demonstracao/capturas/cloudflare-publicacao-login.png
+/ABRIR_CANVA.url
