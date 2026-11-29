@@ -1,0 +1,17 @@
+file 'quadros/cena-01.png'
+duration 12
+file 'quadros/cena-02.png'
+duration 30
+file 'quadros/cena-03.png'
+duration 25
+file 'quadros/cena-04.png'
+duration 25
+file 'quadros/cena-05.png'
+duration 25
+file 'quadros/cena-06.png'
+duration 23
+file 'quadros/cena-07.png'
+duration 20
+file 'quadros/cena-08.png'
+duration 20
+file 'quadros/cena-08.png'

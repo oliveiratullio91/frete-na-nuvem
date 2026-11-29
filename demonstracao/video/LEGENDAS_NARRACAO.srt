@@ -1,0 +1,92 @@
+﻿1
+00:00:00,000 --> 00:00:11,090
+Vamos demonstrar uma calculadora de frete com consulta de CEP. O
+navegador envia os dados e uma função serverless processa o pedido na
+
+2
+00:00:11,090 --> 00:00:12,000
+Cloudflare.
+
+3
+00:00:12,000 --> 00:00:24,294
+O navegador envia CEP, peso e valor para a rota de frete. O Worker
+valida os dados e consulta o ViaCEP para descobrir cidade e estado.
+
+4
+00:00:24,294 --> 00:00:36,220
+Depois, identifica a região e aplica as regras de frete. A resposta
+inclui o resultado, um identificador e o horário da chamada. A
+
+5
+00:00:36,220 --> 00:00:42,000
+Cloudflare administra a infraestrutura que executa essa função.
+
+6
+00:00:42,000 --> 00:00:54,823
+No primeiro teste, usamos o CEP zero um zero zero um zero zero zero,
+dois quilos e um pedido de cento e vinte reais. A consulta retorna São
+
+7
+00:00:54,823 --> 00:01:07,000
+Paulo. O Worker identifica o Sudeste e calcula dezoito reais de base
+mais seis pelo peso, totalizando vinte e quatro reais de frete.
+
+8
+00:01:07,000 --> 00:01:19,828
+Agora mantemos o CEP e o peso, mas usamos um pedido de duzentos e
+cinquenta reais. A função consulta o endereço e aplica a regra de
+frete
+
+9
+00:01:19,828 --> 00:01:32,000
+grátis para pedidos a partir de duzentos reais. O resultado muda para
+zero. As tarifas e os prazos são fictícios para a atividade.
+
+10
+00:01:32,000 --> 00:01:43,934
+No terceiro teste, enviamos um CEP inexistente. O ViaCEP informa que
+não encontrou esse código, e o Worker devolve uma mensagem clara com
+
+11
+00:01:43,934 --> 00:01:55,955
+status quatrocentos e quatro. Esse resultado é o tratamento esperado
+para a entrada, e não uma falha da demonstração. A função não inventa
+
+12
+00:01:55,955 --> 00:01:57,000
+um endereço.
+
+13
+00:01:57,000 --> 00:02:06,722
+Podemos abrir os dados enviados e recebidos para conferir a requisição
+e o JSON da resposta. Cada chamada recebe um identificador e um
+
+14
+00:02:06,722 --> 00:02:16,372
+horário gerados no Worker. O console da Cloudflare registra o evento.
+O tempo mostrado inclui rede e navegador; ele não mede apenas o
+
+15
+00:02:16,372 --> 00:02:20,000
+processamento nem comprova a capacidade de escala.
+
+16
+00:02:20,000 --> 00:02:29,854
+O navegador envia o pedido, o Worker consulta um serviço externo,
+calcula o frete e devolve JSON. Nós escrevemos a lógica e tratamos os
+
+17
+00:02:29,854 --> 00:02:40,000
+erros. A Cloudflare administra os servidores que executam a função.
+Não precisamos configurar uma máquina virtual para realizar esse
+teste.
+
+18
+00:02:40,000 --> 00:02:52,342
+Demonstramos consulta real de CEP, cálculo de frete e tratamento de
+erro. O projeto também está publicado na Cloudflare. No slide nove, o
+
+19
+00:02:52,342 --> 00:03:00,000
+link Abrir Frete na Nuvem abre a página. Este vídeo e as capturas
+ficam como reserva.
