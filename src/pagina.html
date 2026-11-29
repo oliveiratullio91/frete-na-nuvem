@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#fff8e7">
+  <title>Frete na Nuvem | Consulte seu CEP e calcule o frete</title>
+  <style>/* ESTILO_INTEGRADO */</style>
+</head>
+<body>
+  <div class="page" data-view="dados">
+    <header class="brand">
+      <div>
+      <a href="#inicio" aria-label="Frete na Nuvem — início"><strong>Frete</strong> na Nuvem</a>
+      <p>Powered by Cloudflare Workers</p>
+      </div>
+      <button id="abrir-execucao" class="technical-trigger" type="button" aria-haspopup="dialog" aria-controls="execucao" aria-label="Veja a execução serverless"><span class="trigger-full">Veja a execução serverless</span><span class="trigger-short" aria-hidden="true">Execução</span><span aria-hidden="true">↗</span></button>
+    </header>
+    <nav class="view-tabs" aria-label="Visualização da cotação">
+      <button id="ver-dados" type="button" aria-pressed="true" aria-controls="entrada">Dados do pedido</button>
+      <button id="ver-resultado" type="button" aria-pressed="false" aria-controls="painel">Resultado</button>
+    </nav>
+    <main id="inicio" class="workspace">
+      <div id="entrada" class="entry">
+        <section class="hero" aria-labelledby="titulo">
+          <h1 id="titulo">Um CEP. Um clique.<br><span>Seu frete.</span></h1>
+          <p>Informe o CEP de entrega, o peso do pacote e o valor do pedido.<br class="desktop-break"> O Frete na Nuvem consulta o endereço e calcula o frete para a sua região.</p>
+        </section>
+        <form id="pedido" class="order" aria-label="Dados para calcular o frete">
+          <div class="field-row">
+            <span class="number" aria-hidden="true">1</span>
+            <div class="field-content">
+              <label for="cep">CEP de entrega</label>
+              <input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}-[0-9]{3}" placeholder="00000-000" aria-describedby="cep-ajuda" required>
+              <p id="cep-ajuda" class="field-help">Digite 8 números. O hífen é automático.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <span class="number" aria-hidden="true">2</span>
+            <div class="field-content"><label for="peso">Peso (kg)</label><div class="input-unit"><input id="peso" type="number" min="0.1" max="30" step="0.1" placeholder="2" required><span aria-hidden="true">kg</span></div></div>
+          </div>
+          <div class="field-row">
+            <span class="number" aria-hidden="true">3</span>
+            <div class="field-content"><label for="valor">Pedido (R$)</label><div class="input-unit"><input id="valor" type="text" inputmode="decimal" placeholder="120,00" aria-describedby="valor-ajuda" required><span aria-hidden="true">R$</span></div><span id="valor-ajuda" class="sr-only">Valor em reais. Use vírgula para os centavos. Até 10.000 reais.</span></div>
+          </div>
+          <button id="calcular" class="primary action" type="submit"><span>Consultar CEP e calcular</span><img src="ICONE_SETA" alt="" aria-hidden="true"></button>
+        </form>
+      </div>
+      <section id="painel" class="summary" aria-label="Endereço e simulação de frete" aria-busy="false">
+        <div id="vazio" class="empty-state">
+          <figure class="delivery-visual" aria-hidden="true"><img id="entrega-imagem" src="ENTREGA_ESTATICA" width="800" height="334" alt="" decoding="async"></figure>
+          <div class="empty-copy"><h2>Seu resultado aparece aqui</h2><p>Informe os dados do pedido e consulte o endereço e o frete.</p></div>
+          <button id="alternar-animacao" class="animation-toggle" type="button" aria-label="Parar animação da entrega">Parar animação</button>
+        </div>
+        <div id="erro" class="error-state hidden" role="alert"><h2 id="erro-titulo"></h2><p id="erro-texto"></p></div>
+        <div id="sucesso" class="hidden">
+          <h2 class="summary-title"><span class="success-icon"><img src="ICONE_CHECK" alt="" aria-hidden="true"></span>Endereço encontrado</h2>
+          <dl class="address">
+            <div class="wide"><dt>Logradouro</dt><dd id="logradouro"></dd></div>
+            <div><dt>Bairro</dt><dd id="bairro"></dd></div><div><dt>CEP</dt><dd id="cep-resultado"></dd></div>
+            <div><dt>Cidade / estado</dt><dd id="cidade-uf"></dd></div><div><dt>Região</dt><dd id="regiao"></dd></div>
+          </dl>
+          <p id="endereco-nota" class="address-note hidden">Rua ou bairro não informado pelo ViaCEP para este CEP.</p>
+          <div class="quote"><p class="quote-label">Frete simulado</p><div id="preco" class="price"></div><p id="conta" class="calculation"></p><p class="total">Total: <strong id="total"></strong></p><p id="prazo" class="deadline"></p><p id="gratuidade" class="free-note hidden">Frete grátis para pedidos a partir de R$ 200,00.</p></div>
+        </div>
+        <div class="provider-note"><img src="ICONE_INFO" alt="" aria-hidden="true"><span>Tarifas e prazos fictícios · Consulta real ao ViaCEP</span></div>
+        <button id="editar-pedido" class="edit-order" type="button">Editar dados do pedido</button>
+      </section>
+    </main>
+    <p id="estado" class="status" role="status" aria-live="polite">Pronto para consultar.</p>
+    <footer>Tassiana Oliveira e Tullio Oliveira <span>· Computação Serverless</span></footer>
+  </div>
+    <dialog id="execucao" class="technical" aria-labelledby="execucao-titulo">
+      <div class="dialog-head"><h2 id="execucao-titulo">Execução serverless</h2><button id="fechar-execucao" type="button" aria-label="Fechar detalhes da execução">Fechar <span aria-hidden="true">×</span></button></div>
+      <nav class="detail-tabs" aria-label="Detalhes da execução"><button type="button" data-detail="resumo" aria-pressed="true">Execução</button><button type="button" data-detail="json" aria-pressed="false">Ver os dados enviados e recebidos</button><button type="button" data-detail="historico" aria-pressed="false">Histórico</button><button type="button" data-detail="regras" aria-pressed="false">Regras</button></nav>
+      <div class="technical-content" data-detail-panel="resumo">
+        <p class="architecture">Navegador → Worker → ViaCEP → Worker calcula → Resposta JSON</p>
+        <p>A função consulta o CEP e calcula o frete na Cloudflare. A plataforma administra a infraestrutura.</p>
+        <div class="presets"><button class="secondary action" id="comum" type="button">Pedido comum</button><button class="secondary action" id="gratis" type="button">Frete grátis</button><button class="secondary action" id="invalido" type="button">CEP inexistente</button><button class="secondary action" id="lote" type="button">Repetir cotação</button></div>
+        <dl class="execution"><div><dt>Identificador gerado no Worker</dt><dd id="execid">—</dd></div><div><dt>Horário UTC</dt><dd id="horario">—</dd></div><div><dt>Resposta</dt><dd id="http">—</dd></div><div><dt>Tempo de ida e volta</dt><dd id="tempo">—</dd></div></dl>
+      </div>
+      <div class="technical-content json-panel hidden" data-detail-panel="json"><div><h3>Requisição</h3><pre id="enviado" tabindex="0">Aguardando uma consulta.</pre></div><div><h3>Resposta real da função</h3><pre id="recebido" tabindex="0">Aguardando uma consulta.</pre></div></div>
+      <div class="technical-content hidden" data-detail-panel="historico"><h3>Últimas chamadas</h3><div id="historico"><p>Nenhuma consulta realizada nesta aba.</p></div></div>
+      <div class="technical-content hidden" data-detail-panel="regras">
+        <p class="small">Base por região: Nordeste R$ 12 · Sudeste R$ 18 · Sul R$ 24 · Centro-Oeste R$ 22 · Norte R$ 28. Adicional de R$ 3 por kg iniciado. Peso de 0,1 a 30 kg. Nenhum pedido ou pagamento é realizado.</p>
+        <p class="small">Histórico apenas nesta aba; é apagado ao recarregar. O tempo inclui rede e navegador. Esta demonstração não mede escalabilidade.</p>
+      </div>
+    </dialog>
+  <script>/* SCRIPT_INTEGRADO */</script>
+</body>
+</html>
